@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ShopHub | ระบบบริหารร้านค้า</title><meta name="description" content="ShopHub ระบบบริหารร้านค้าแบบสมาชิกรายเดือน โครงงาน IT332 Cloud Computing"><style>*{box-sizing:border-box}body{margin:0;color:#132744;background:#f3f7fc;font:16px/1.55 system-ui,sans-serif}button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:9px;padding:10px 16px;background:#e7effa;color:#102d52;font-weight:650}button:hover{filter:brightness(.93)}button:disabled{cursor:default;opacity:.45}.primary,.active{background:#0766dc;color:white}.danger{color:#a91e33;background:#fff0f1}a{color:inherit}h1,h2,h3,p{margin:0 0 12px}h1{line-height:1.12}small,.muted{color:#4a607b}.logo{font-size:24px;font-weight:850;letter-spacing:-.7px;white-space:nowrap}.logo b{display:inline-grid;place-items:center;width:36px;height:36px;margin-right:9px;background:#1285f3;border-radius:10px;color:white}.logo em{color:#38bbff;font-style:normal}.landing{background:#080f20;color:white;min-height:100vh}.sitehead,.hero,.demo,.foot{width:min(1180px,92%);margin:auto}.sitehead{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:22px 0;border-bottom:1px solid #263650}.sitehead button{background:#172942;color:white}.hero{display:grid;grid-template-columns:1fr 1fr;gap:5%;align-items:center;padding:72px 0;background:radial-gradient(ellipse at 80% 55%,#123467,transparent 65%)}.hero h1{font-size:clamp(38px,5vw,74px);letter-spacing:-.06em}.hero h1 span,.eyebrow{color:#49c5ff}.hero p,.demo p,.foot{color:#b9cee8}.eyebrow{font-weight:750;font-size:14px;letter-spacing:.08em}.actions,.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:9px}.demo{padding:32px 0 50px;border-top:1px solid #253853}.demo .card,.preview{background:#10213a;border-color:#264463;color:white}.demo .card{text-align:left}.demo .card small,.preview small{color:#afd1f7}.preview{border:1px solid #284971;border-radius:20px;padding:24px;box-shadow:0 24px 70px #0006}.foot{font-size:14px;padding:18px 0;border-top:1px solid #253853}.shell{min-height:100vh;display:grid;grid-template-columns:225px minmax(0,1fr)}aside{background:#0a172b;color:white;padding:24px 14px}aside .logo{margin:0 10px 30px}aside nav{display:grid;gap:5px}aside button{background:transparent;color:#b9cce5;text-align:left}aside .active{color:white}aside button span{display:inline-block;width:26px;color:#57c8ff}.top{background:white;padding:13px clamp(14px,3vw,36px);border-bottom:1px solid #dce6f2;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.top small{display:block}main{padding:clamp(14px,3vw,36px);max-width:1440px;margin:auto}.heading{margin-bottom:20px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:14px}.card{background:white;border:1px solid #dce6f2;border-radius:15px;padding:18px;min-width:0}.metric strong{display:block;font-size:clamp(19px,3vw,31px);margin-top:6px}.section{margin-top:16px}.bars{display:flex;justify-content:space-around;gap:8px;height:180px;padding-top:12px}.bar{flex:1;display:flex;flex-direction:column;justify-content:end;align-items:center;min-width:0;font-size:12px}.bar i{width:min(76%,45px);display:block;background:linear-gradient(#57cfff,#0872e4);border-radius:6px 6px 0 0;margin:4px 0}.table{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left}th,td{padding:10px;border-bottom:1px solid #e5edf6;white-space:nowrap}th{color:#496383;font-size:14px}.chip{padding:3px 9px;background:#e8f3ff;border-radius:30px;font-size:14px}.low{background:#fff1d6;color:#794500}.ok{background:#dff6ee;color:#145e49}label{display:grid;gap:4px;font-weight:650}input,select{border:1px solid #b9ccdf;border-radius:8px;color:#132744;background:white;padding:9px;max-width:100%;min-width:0}.form{display:grid;gap:12px;max-width:540px}.auth{max-width:490px;margin:40px auto;width:90%}.auth .logo{margin-bottom:14px}.split{display:grid;grid-template-columns:2fr 1fr;gap:16px}.tile{display:block;width:100%;text-align:left;background:#eaf4ff}.thumb{display:inline-grid;place-items:center;border-radius:8px;background:#ddecff;width:38px;height:38px;margin-right:8px;font-size:22px;vertical-align:middle}.tile .thumb{display:grid;width:100%;height:76px;font-size:42px;margin-bottom:8px}#notice{position:fixed;right:14px;bottom:14px;max-width:90vw;background:#0c2545;color:white;border-radius:10px;padding:12px 18px;z-index:2}#notice:empty{display:none}@media(max-width:760px){.hero,.split{grid-template-columns:1fr}.hero{padding:42px 0}.shell{display:block}aside{padding:10px 12px}aside .logo{margin:0 0 7px}aside nav{display:flex;overflow:auto}aside button{white-space:nowrap}.sitehead button{padding:8px}.preview{margin-top:18px}}
+
+dialog{width:min(490px,92vw);border:1px solid #dce6f2;border-radius:16px;padding:24px;color:#132744}dialog::backdrop{background:#081426a8}</style></head><body><div id="app"></div><div id="notice" role="status"></div><script>const app = document.querySelector('#app');
+const money = n => '฿'+n.toLocaleString('th-TH',{maximumFractionDigits:2});
+const safe = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const id = () => crypto.randomUUID?.() ?? Array.from(crypto.getRandomValues(new Uint8Array(16)), n=>n.toString(16).padStart(2,"0")).join("");
+const date = (offset=0) => {
+  const now = new Date();
+  now.setDate(now.getDate()+offset);
+  return new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Bangkok'}).format(now);
+};
+const icon = {กาแฟ:'☕',ขนม:'🥐',แฟชั่น:'👕',ไลฟ์สไตล์:'👜',เครื่องเขียน:'📒',อื่นๆ:'📦'};
+const seed = [
+  ['A','ร้านกาแฟ',[['ลาเต้เย็น','กาแฟ',85,30],['ครัวซองต์เนย','ขนม',65,4],['อเมริกาโน่','กาแฟ',70,22],['บราวนี่','ขนม',55,16]]],
+  ['B','ร้านเสื้อผ้า',[['เสื้อยืด Everyday','แฟชั่น',290,18],['กระเป๋าผ้า Canvas','ไลฟ์สไตล์',190,3],['เสื้อเชิ้ต Linen','แฟชั่น',590,12]]],
+  ['C','ร้านเครื่องเขียน',[['สมุด Dot Grid','เครื่องเขียน',120,48],['ปากกาเจล','เครื่องเขียน',35,5],['ชุดปากกาไฮไลต์','เครื่องเขียน',149,21]]]
+];
+const initial = () => Object.fromEntries(seed.map(([key,type,list],index)=>{
+  const products=list.map(([name,category,price,stock],i)=>({id:key+(i+1),sku:key+'-00'+(i+1),name,category,price,stock}));
+  const sales=[-6,-5,-4,-3,-2,-1,0].map((offset,i)=>{
+    const p=products[i%products.length], qty=2+((i*7+index*3)%9);
+    return {id:key+'-D'+i,date:date(offset),total:qty*p.price,items:[{productId:p.id,name:p.name,qty,price:p.price}]};
+  }).reverse();
+  return [key,{name:'Store '+key,type,owner:'ผู้จัดการ Store '+key,user:'store'+key.toLowerCase(),password:'demo123',products,sales,payments:[],plan:'ทดลองใช้ฟรี'}];
+}));
+let stores=JSON.parse(localStorage.getItem('shophub-v1')||'null')||initial();
+for(const store of Object.values(stores)){
+  for(const sale of store.sales){
+    for(const item of sale.items){
+      if(!Object.hasOwn(item,'productId')){
+        const matches=store.products.filter(p=>p.name===item.name);
+        item.productId=matches.length===1?matches[0].id:null;
+      }
+    }
+  }
+}
+let tenant=sessionStorage.getItem('shophub-tenant');
+let page=stores[tenant]?'dashboard':'home', cart={}, editing=null, selected=null, period=7, pending=null, loginTarget=null;
+const persist=()=>localStorage.setItem('shophub-v1',JSON.stringify(stores));
+const logo='<div class="logo"><b>▣</b>Shop<em>Hub</em></div>';
+const demos=seed.map(([key,type])=>'<button class="card" data-demo="'+key+'"><strong>Store '+key+'</strong><br><small>'+type+' · Tenant '+key+'</small></button>').join('');
+const nav={dashboard:['▦','ภาพรวม'],products:['▣','สินค้า'],stock:['◫','สต็อก'],pos:['▤','ขายหน้าร้าน'],history:['◷','ประวัติการขาย'],reports:['▥','รายงาน'],plans:['◇','แพ็กเกจสมาชิก'],payment:['▱','การชำระเงิน'],settings:['⚙','ตั้งค่าร้าน']};
+const btn=(page,label,cls='')=>'<button class="'+cls+'" data-page="'+page+'">'+label+'</button>';
+const plans=[['Starter',299,'สินค้า สต็อก และ POS'],['Growth',599,'รายงานยอดขายและข้อมูลสต็อก'],['Pro',999,'สำหรับร้านที่ต้องการสาธิตแพ็กเกจระดับสูง']];
+const store=()=>stores[tenant];
+const low=()=>store().products.filter(p=>p.stock<=5);
+const total=sales=>Math.round(sales.reduce((sum,s)=>sum+(s.voided?0:s.total),0)*100)/100;
+const metric=(label,value)=>'<div class="card metric"><small>'+label+'</small><strong>'+value+'</strong></div>';
+function chart(sales,days){
+  const data=Array.from({length:days},(_,i)=>{const d=date(i-days+1);return [d,total(sales.filter(s=>s.date===d))]});
+  const max=Math.max(1,...data.map(x=>x[1]));
+  return '<div class="bars" aria-label="กราฟรายได้รายวัน">'+data.map(([d,v],i)=>'<div class="bar" title="'+d+' · '+money(v)+'">'+(days===7?money(v):'')+'<i style="height:'+Math.max(1,100*v/max)+'%"></i>'+(days===7||i%5===0?d.slice(5):'&nbsp;')+'</div>').join('')+'</div>';
+}
+function home(){
+  const sample=initial().A.sales;
+  return '<div class="landing"><header class="sitehead">'+logo+'<div class="actions">'+btn('login','เข้าสู่ระบบ')+btn('register','สร้างร้านค้า')+'</div></header><section class="hero"><div><p class="eyebrow">IT332 CLOUD COMPUTING · APP DEMO</p><h1>บริหารร้านค้า<br><span>ในที่เดียว</span></h1><p>ระบบบริหารร้านค้าบนคลาวด์แบบสมาชิกรายเดือน จัดการสินค้า ติดตามสต็อก และขายหน้าร้าน พร้อมแยกข้อมูลแต่ละร้านด้วย Tenant ID</p><div class="actions"><a class="primary" style="padding:10px 16px;border-radius:9px;text-decoration:none" href="#demo">เลือกร้านทดลอง</a>'+btn('register','สร้างร้านของคุณ')+'</div></div><div class="preview"><small>ตัวอย่างแดชบอร์ด · STORE A</small><h2>ยอดขายรายวัน</h2>'+chart(sample,7)+'<small>ยอดตัวอย่าง '+money(total(sample))+' · 7 วันล่าสุด</small></div></section><section class="demo" id="demo"><h2>ทดลองใช้ ShopHub</h2><p>เลือกร้านเพื่อเปิดแดชบอร์ดด้วยบัญชีทดลอง ทั้งสามร้านมีสินค้าและยอดขายของตัวเอง</p><div class="grid">'+demos+'</div></section><footer class="foot">ShopHub – Subscription-Based SaaS Retail Solution · โครงงาน IT332 · สาธิตสถาปัตยกรรม AWS โดยใช้ข้อมูลจำลองในเบราว์เซอร์</footer></div>';
+}
+const field=(label,name,value='',attrs='required')=>'<label>'+label+'<input name="'+name+'" value="'+safe(value)+'" '+attrs+'></label>';
+function auth(){
+  const reg=page==='register';
+  const target=loginTarget&&stores[loginTarget];
+  return '<div class="auth">'+logo+'<div class="card"><h1>'+(reg?'สร้างร้านค้า':'เข้าสู่ระบบ')+'</h1><p class="muted">ใช้ข้อมูลสมมติสำหรับเดโม ข้อมูลบัญชีจัดเก็บในเบราว์เซอร์นี้</p><form class="form" data-form="'+page+'">'+(reg?field('ชื่อร้านค้า','name','','required maxlength="60"')+field('ประเภทร้านค้า','type','','required maxlength="60"'):'')+field('ชื่อผู้ใช้','user',target?.user||'','required autocomplete="username" maxlength="40"'+(target?' readonly':''))+field('รหัสผ่านทดลอง','password','','required type="password" minlength="6" autocomplete="'+(reg?'new-password':'current-password')+'"')+'<button class="primary">'+(reg?'สมัครสมาชิก':'เข้าสู่ระบบ')+'</button></form><div class="actions section">'+btn(reg?'login':'register',reg?'เข้าสู่ระบบ':'สมัครสมาชิก')+(target&&store()?btn('dashboard','กลับไปร้านเดิม'):btn('home','หน้าแรก'))+'</div></div><div class="section"><p>บัญชีทดลอง storea / storeb / storec · รหัสผ่าน demo123</p><div class="grid">'+demos+'</div></div></div>';
+}
+const table=(heads,rows)=>'<div class="table"><table><thead><tr>'+heads.map(h=>'<th scope="col">'+h+'</th>').join('')+'</tr></thead><tbody>'+(rows||'<tr><td colspan="'+heads.length+'">ยังไม่มีรายการ</td></tr>')+'</tbody></table></div>';
+const row=(...cells)=>'<tr>'+cells.map(c=>'<td>'+c+'</td>').join('')+'</tr>';
+const productName=p=>'<span class="thumb" aria-hidden="true">'+(icon[p.category]||icon.อื่นๆ)+'</span>'+safe(p.name);
+const stockChip=p=>'<span class="chip '+(p.stock<=5?'low':'ok')+'">'+(p.stock===0?'สินค้าหมด':p.stock<=5?'ใกล้หมด':'พร้อมขาย')+'</span>';
+const productRows=(items,inventory)=>items.map(p=>row(productName(p),safe(p.sku),inventory?stockChip(p):money(p.price),p.stock,inventory?'<form class="actions" data-form="stock" data-id="'+p.id+'"><input aria-label="จำนวนสต็อกใหม่ของ '+safe(p.name)+'" name="stock" type="number" min="0" max="999999" step="1" required value="'+p.stock+'" style="width:95px"><button>บันทึก</button></form>':'<button data-edit="'+p.id+'">แก้ไข</button> <button class="danger" data-delete="'+p.id+'">ลบ</button>')).join('');
+function salesTable(sales,manage=false){
+  return table(['เลขที่รายการ','วันที่','สินค้า','ยอดรวม','สถานะ',...(manage?['จัดการ']:[])],sales.map(s=>row(safe(s.id),s.date,s.items.map(i=>safe(i.name)+' × '+i.qty).join(', '),money(s.total),s.voided?'ยกเลิกแล้ว':'สำเร็จ',...(manage?[s.voided?'—':'<button class="danger" data-void="'+safe(s.id)+'">ยกเลิกการขาย</button>']:[]))).join(''));
+}
+function products(){
+  const p=store().products.find(x=>x.id===editing)||{};
+  const form=editing===null?'':'<div class="card section"><h2>'+(editing==='new'?'เพิ่มสินค้า':'แก้ไขสินค้า')+'</h2><form class="form" data-form="product">'+field('ชื่อสินค้า','name',p.name||'','required maxlength="75"')+field('รหัสสินค้า (SKU)','sku',p.sku||'','required maxlength="30"')+'<label>หมวดหมู่<select name="category">'+Object.keys(icon).map(c=>'<option '+(c===p.category?'selected':'')+'>'+c+'</option>').join('')+'</select></label>'+field('ราคา (บาท)','price',p.price??'','type="number" min="0" max="999999" step=".01" required')+field('สต็อก','stock',p.stock??0,'type="number" min="0" max="999999" step="1" required')+'<div class="actions"><button class="primary">บันทึกสินค้า</button><button type="button" data-cancel>ยกเลิก</button></div></form></div>';
+  return '<div class="toolbar"><input type="search" id="filter" aria-label="ค้นหาสินค้า" placeholder="ค้นหาชื่อหรือรหัสสินค้า"><button class="primary" data-edit="new">+ เพิ่มสินค้า</button></div>'+form+'<div class="card section" id="product-list">'+table(['สินค้า','SKU','ราคา','คงเหลือ','จัดการ'],productRows(store().products,false))+'</div>';
+}
+function checkout(){
+  const s=store(), chosen=s.products.filter(p=>cart[p.id]);
+  const amount=chosen.reduce((n,p)=>n+Math.round(p.price*100)*cart[p.id],0)/100;
+  return '<div class="split"><div class="card"><h2>เลือกสินค้า</h2><input type="search" id="filter" placeholder="ค้นหาชื่อหรือรหัสสินค้า" aria-label="ค้นหาสินค้า"><div class="grid section" id="pos-list">'+tiles(s.products)+'</div></div><div class="card"><h2>รายการขาย</h2>'+(chosen.length?chosen.map(p=>'<p>'+safe(p.name)+' · '+money(p.price*cart[p.id])+'</p><p class="actions"><button data-minus="'+p.id+'" aria-label="ลดจำนวน '+safe(p.name)+'">−</button><strong>'+cart[p.id]+'</strong><button data-add="'+p.id+'" '+(cart[p.id]>=p.stock?'disabled':'')+' aria-label="เพิ่มจำนวน '+safe(p.name)+'">+</button></p>').join(''):'<p class="muted">เลือกสินค้าเพื่อเริ่มขาย</p>')+'<h3>รวม '+money(amount)+'</h3><button class="primary" data-sale '+(chosen.length?'':'disabled')+'>บันทึกการขาย</button></div></div>';
+}
+function tiles(items){return items.map(p=>'<button class="tile" data-add="'+p.id+'" '+((cart[p.id]||0)>=p.stock?'disabled':'')+'>'+productName(p)+'<br>'+money(p.price)+' · คงเหลือ '+p.stock+'</button>').join('')||'<p>ไม่พบสินค้า</p>'}
+function payment(){
+  const s=store();
+  return '<div class="card"><h2>ชำระค่าสมาชิก</h2><p>การชำระเงินจำลอง · ไม่มีการเรียกเก็บเงินจริง</p>'+(selected===null?'<p>เลือกแพ็กเกจเพื่อเริ่มจำลองการชำระเงิน</p>'+btn('plans','เลือกแพ็กเกจ','primary'):'<p>'+plans[selected][0]+' · '+money(plans[selected][1])+' / เดือน</p><button class="primary" data-pay>ยืนยันการชำระเงินจำลอง</button>')+'</div><div class="card section"><h2>ประวัติการชำระเงิน</h2>'+table(['วันที่','แพ็กเกจ','จำนวนเงิน','สถานะ'],s.payments.map(p=>row(p.date,p.plan,money(p.amount),'<span class="chip ok">ชำระแล้ว (จำลอง)</span>')).join(''))+'</div>';
+}
+function content(){
+  const s=store();
+  if(page==='products')return products();
+  if(page==='stock')return '<div class="card"><h2>แจ้งเตือนสต็อก</h2><p>'+low().length+' รายการเหลือ 5 ชิ้นหรือน้อยกว่า</p>'+table(['สินค้า','SKU','สถานะ','คงเหลือ','ปรับสต็อก'],productRows(s.products,true))+'</div>';
+  if(page==='pos')return checkout();
+  if(page==='history')return '<div class="card">'+salesTable(s.sales,true)+'</div>';
+  if(page==='plans')return '<p>แพ็กเกจปัจจุบัน <strong>'+safe(s.plan)+'</strong></p><div class="grid">'+plans.map(([name,price,desc],i)=>'<div class="card"><h2>'+name+'</h2><h3>'+money(price)+' <small>/ เดือน</small></h3><p>'+desc+'</p><button class="primary" data-plan="'+i+'">เลือก '+name+'</button></div>').join('')+'</div>';
+  if(page==='payment')return payment();
+  if(page==='settings')return '<div class="card"><p>Tenant ID <strong>'+safe(tenant)+'</strong></p><form class="form" data-form="settings">'+field('ชื่อร้าน','name',s.name,'required maxlength="60"')+field('ประเภทร้าน','type',s.type,'required maxlength="60"')+field('ชื่อผู้ดูแล','owner',s.owner,'required maxlength="60"')+field('ชื่อผู้ใช้','user',s.user,seed.some(([key])=>key===tenant)?'readonly':'required maxlength="40"')+'<button class="primary">บันทึกการตั้งค่า</button></form></div>';
+  if(page==='reports'){
+    const sales=s.sales.filter(x=>!x.voided&&x.date>=date(1-period));
+    return '<div class="toolbar"><label>ช่วงเวลา<select id="period"><option value="7">7 วันล่าสุด</option><option value="30" '+(period===30?'selected':'')+'>30 วันล่าสุด</option></select></label></div><div class="grid section">'+metric('รายได้ในช่วงเวลา',money(total(sales)))+metric('จำนวนรายการขาย',sales.length)+metric('จำนวนชิ้นที่ขาย',sales.flatMap(x=>x.items).reduce((n,x)=>n+x.qty,0))+'</div><div class="card section"><h2>รายได้รายวัน</h2>'+chart(sales,period)+'</div><div class="card section">'+salesTable(sales)+'</div>';
+  }
+  return '<div class="grid">'+metric('รายได้รวม',money(total(s.sales)))+metric('ยอดขาย (รายการ)',s.sales.filter(x=>!x.voided).length)+metric('จำนวนสินค้า (SKU)',s.products.length)+metric('สินค้าใกล้หมด',low().length)+'</div><div class="card section"><h2>รายได้ 7 วันล่าสุด</h2>'+chart(s.sales,7)+'</div><div class="card section"><h2>การขายล่าสุด</h2>'+salesTable(s.sales.slice(0,4))+'</div>';
+}
+function render(){
+  if(page==='home'){app.innerHTML=home();return}
+  if(page==='login'||page==='register'){app.innerHTML=auth();return}
+  const s=store();
+  app.innerHTML='<div class="shell"><aside>'+logo+'<nav aria-label="เมนูร้านค้า">'+Object.entries(nav).map(([key,[i,label]])=>btn(key,'<span aria-hidden="true">'+i+'</span>'+label,key===page?'active':'')).join('')+'</nav></aside><div><header class="top"><div><strong>'+safe(s.name)+'</strong><small>'+safe(s.type)+' · Tenant '+safe(tenant)+'</small></div><div class="actions"><select id="switch" aria-label="สลับร้าน"><option value="">สลับร้าน</option>'+Object.entries(stores).map(([key,value])=>'<option value="'+safe(key)+'" '+(key===tenant?'disabled':'')+'>'+safe(value.name)+' · '+safe(key)+'</option>').join('')+'</select><button data-logout>ออกจากระบบ</button></div></header><main><div class="heading"><h1>'+nav[page][1]+'</h1><small>ShopHub App Demo · '+safe(s.owner)+'</small></div>'+content()+'</main></div></div><dialog id="confirm-action"><h2 id="confirm-title"></h2><p id="confirm-message"></p><div class="actions"><button data-abort autofocus>กลับ</button><button class="danger" data-confirm>ยืนยัน</button></div></dialog>';
+}
+let timer;
+function notice(text){
+  const el=document.querySelector('#notice');
+  el.textContent=text;
+  clearTimeout(timer);
+  timer=setTimeout(()=>el.textContent='',3500);
+}
+function go(next){if(next!=='login')loginTarget=null;page=next;editing=null;render();window.scrollTo(0,0)}
+function signIn(key){
+  tenant=key;cart={};selected=null;period=7;
+  sessionStorage.setItem('shophub-tenant',key);go('dashboard');
+}
+function recordSale(store, cart){
+  const entries=Object.entries(cart);
+  if(!entries.length)return false;
+  const items=[];
+  for(const [productId,qty] of entries){
+    const product=store.products.find(p=>p.id===productId);
+    if(!product||!Number.isInteger(qty)||qty<=0||qty>product.stock)return false;
+    items.push({product,name:product.name,qty,price:product.price});
+  }
+  const cents=items.reduce((n,item)=>n+Math.round(item.price*100)*item.qty,0);
+  items.forEach(({product,qty})=>product.stock-=qty);
+  store.sales.unshift({id:'POS-'+id().slice(0,8).toUpperCase(),date:date(),total:cents/100,items:items.map(({product,name,qty,price})=>({productId:product.id,name,qty,price}))});
+  return true;
+}
+app.addEventListener('click',e=>{
+  const button=e.target.closest('button');
+  if(!button)return;
+  const d=button.dataset;
+  if(d.demo)return signIn(d.demo);
+  if(d.page){if(d.page!=='payment')selected=null;return go(d.page)}
+  if('logout' in d){sessionStorage.removeItem('shophub-tenant');tenant=null;cart={};selected=null;return go('home')}
+  const s=store();
+  if(!s)return;
+  if(d.edit||'cancel' in d){editing=d.edit||null;render();return}
+  if(d.delete||d.void){
+    pending={product:d.delete,sale:d.void};
+    document.querySelector('#confirm-title').textContent=d.delete?'ลบสินค้า':'ยกเลิกการขาย';
+    document.querySelector('#confirm-message').textContent=d.delete?'สินค้าจะถูกลบจากรายการสินค้าและสต็อก ประวัติการขายเดิมยังเปิดดูได้':'ยอดขายจะถูกหักออกและระบบจะคืนสต็อกให้สินค้าที่ยังมีอยู่';
+    document.querySelector('#confirm-action').showModal();return;
+  }
+  if('abort' in d){pending=null;document.querySelector('#confirm-action').close();return}
+  if('confirm' in d&&pending){
+    const {product,sale}=pending;pending=null;
+    if(product){s.products=s.products.filter(p=>p.id!==product);delete cart[product];editing=null;persist();render();notice('ลบสินค้าแล้ว');return}
+    const record=s.sales.find(x=>x.id===sale);
+    if(!record||record.voided)return;
+    for(const item of record.items){const p=s.products.find(p=>p.id===item.productId);if(p)p.stock+=item.qty}
+    record.voided=true;persist();render();notice('ยกเลิกการขายแล้ว');return;
+  }
+  if(d.add||d.minus){
+    const key=d.add||d.minus,p=s.products.find(x=>x.id===key),n=(cart[key]||0)+(d.add?1:-1);
+    if(p&&n>0&&n<=p.stock)cart[key]=n;
+    else if(n<=0)delete cart[key];
+    const filter=document.querySelector('#filter')?.value;
+    render();
+    if(filter){const input=document.querySelector('#filter');input.value=filter;input.dispatchEvent(new Event('input',{bubbles:true}))}
+    return;
+  }
+  if('sale' in d){
+    if(!recordSale(s,cart))return notice('จำนวนสินค้าเกินสต็อก กรุณาตรวจรายการ');
+    cart={};persist();render();notice('บันทึกการขายและอัปเดตสต็อกแล้ว');return;
+  }
+  if('plan' in d){selected=Number(d.plan);return go('payment')}
+  if('pay' in d&&selected!==null){
+    const [plan,amount]=plans[selected];
+    s.plan=plan;s.payments.unshift({date:date(),plan,amount});selected=null;
+    persist();render();notice('ชำระเงินจำลองสำเร็จ');
+  }
+});
+app.addEventListener('submit',e=>{
+  e.preventDefault();
+  const form=e.target,data=Object.fromEntries(new FormData(form));
+  const kind=form.dataset.form;
+  const clean=key=>(data[key]||'').trim();
+  if(kind==='login'){
+    const key=Object.keys(stores).find(k=>stores[k].user===clean('user').toLowerCase()&&stores[k].password===data.password);
+    return key&&(!loginTarget||key===loginTarget)?signIn(key):notice('ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง');
+  }
+  if(kind==='register'||kind==='settings'){
+    const user=clean('user').toLowerCase();
+    if(!user||!clean('name')||!clean('type')||(kind==='settings'&&!clean('owner')))return notice('กรุณากรอกข้อมูลให้ครบ');
+    if(Object.entries(stores).some(([k,s])=>s.user===user&&(kind==='register'||k!==tenant)))return notice('ชื่อผู้ใช้นี้ถูกใช้แล้ว');
+    if(kind==='register'){
+      const key='T-'+id().slice(0,8).toUpperCase();
+      stores[key]={name:clean('name'),type:clean('type'),owner:user,user,password:data.password,products:[],sales:[],payments:[],plan:'ทดลองใช้ฟรี'};
+      persist();signIn(key);notice('สร้างร้านค้าสำเร็จ');return;
+    }
+    Object.assign(store(),{name:clean('name'),type:clean('type'),owner:clean('owner'),user});
+  }
+  if(kind==='product'){
+    const p={id:editing==='new'?id():editing,name:clean('name'),sku:clean('sku').toUpperCase(),category:data.category,price:Number(data.price),stock:Number(data.stock)};
+    if(!p.name||!p.sku)return notice('กรุณากรอกชื่อและรหัสสินค้า');
+    if(store().products.some(x=>x.sku===p.sku&&x.id!==p.id))return notice('รหัสสินค้านี้ถูกใช้แล้ว');
+    if(editing==='new')store().products.push(p);
+    else store().products=store().products.map(x=>x.id===editing?p:x);
+    if(cart[p.id]>p.stock){if(p.stock)cart[p.id]=p.stock;else delete cart[p.id]}
+    editing=null;
+  }
+  if(kind==='stock'){
+    const p=store().products.find(x=>x.id===form.dataset.id);
+    p.stock=Number(data.stock);
+    if(cart[p.id]>p.stock){if(p.stock)cart[p.id]=p.stock;else delete cart[p.id]}
+  }
+  persist();render();notice('บันทึกข้อมูลแล้ว');
+});
+app.addEventListener('input',e=>{
+  if(e.target.id!=='filter')return;
+  const value=e.target.value.trim().toLowerCase();
+  const items=store().products.filter(p=>(p.name+' '+p.sku).toLowerCase().includes(value));
+  if(page==='products')document.querySelector('#product-list').innerHTML=table(['สินค้า','SKU','ราคา','คงเหลือ','จัดการ'],productRows(items,false));
+  if(page==='pos')document.querySelector('#pos-list').innerHTML=tiles(items);
+});
+app.addEventListener('change',e=>{
+  if(e.target.id==='switch'&&e.target.value){
+    const key=e.target.value;
+    if(!Object.hasOwn(stores,key)||key===tenant)return;
+    if(seed.some(([demoKey])=>demoKey===key))return signIn(key);
+    loginTarget=key;
+    return go('login');
+  }
+  if(e.target.id==='period'){period=Number(e.target.value);render()}
+});
+window.addEventListener('storage',e=>{
+  if(e.key==='shophub-v1'&&e.newValue){
+    stores=JSON.parse(e.newValue);
+    cart={};editing=null;selected=null;render();
+  }
+});
+render();
+</script></body></html>
